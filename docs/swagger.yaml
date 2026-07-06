@@ -1,0 +1,169 @@
+openapi: 3.0.3
+info:
+  title: MKP Bioskop API
+  description: Dokumentasi API untuk Platform Pembelian Tiket Bioskop (Menggunakan Skema DBML Baru)
+  version: 1.2.0
+servers:
+  - url: http://localhost:8081/api/v1
+    description: Server Lokal
+paths:
+  /login:
+    post:
+      summary: Login User / Admin
+      description: Endpoint untuk melakukan autentikasi user dan mendapatkan JWT Token.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: admin@bioskop.com
+                password:
+                  type: string
+                  example: secret123
+      responses:
+        '200':
+          description: Login Berhasil
+        '401':
+          description: Email atau password salah
+  
+  /movies:
+    get:
+      summary: Ambil Semua Data Film (Public)
+      description: Mendapatkan daftar master film tanpa perlu login.
+      responses:
+        '200':
+          description: Berhasil mengambil daftar film
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Movie'
+
+  /studios:
+    get:
+      summary: Ambil Semua Data Studio (Public)
+      description: Mendapatkan daftar master studio tanpa perlu login.
+      responses:
+        '200':
+          description: Berhasil mengambil daftar studio
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Studio'
+
+  /showtimes/:
+    post:
+      summary: Tambah Jadwal Tayang (Create)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShowtimeInput'
+      responses:
+        '201':
+          description: Jadwal tayang berhasil dibuat
+        '400':
+          description: Input tidak valid
+        '401':
+          description: Unauthorized
+    get:
+      summary: Ambil Semua Jadwal Tayang (Read)
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Berhasil mengambil daftar jadwal tayang
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Showtime'
+
+  /showtimes/{id}:
+    put:
+      summary: Ubah Jadwal Tayang (Update)
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: UUID dari jadwal tayang yang ingin diubah
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShowtimeInput'
+      responses:
+        '200':
+          description: Jadwal tayang berhasil diupdate
+    delete:
+      summary: Hapus Jadwal Tayang (Delete)
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: UUID dari jadwal tayang yang ingin dihapus
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Jadwal tayang berhasil dihapus
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Movie:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: "44444444-4444-4444-4444-444444444444"
+        title:
+          type: string
+          example: "Spiderman: No Way Home"
+        duration_minutes:
+          type: integer
+          example: 148
+        genre:
+          type: string
+          example: "Action"
+        rating:
+          type: string
+          example: "PG-13"
+          
+    Studio:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: "33333333-3333-3333-3333-333333333333"
+        cinema

@@ -1,0 +1,199 @@
+{
+	"info": {
+		"name": "MKP Bioskop API Test (Full Version)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Auth",
+			"item": [
+				{
+					"name": "Login Admin",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.token) {",
+									"    pm.collectionVariables.set(\"jwt_token\", jsonData.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@bioskop.com\",\n    \"password\": \"secret123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "login"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Master Data",
+			"item": [
+				{
+					"name": "Get All Movies",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/movies",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "movies"]
+						}
+					}
+				},
+				{
+					"name": "Get All Studios",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/studios",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "studios"]
+						}
+					}
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{jwt_token}}",
+						"type": "string"
+					}
+				]
+			}
+		},
+		{
+			"name": "2. Showtimes (Jadwal Tayang)",
+			"item": [
+				{
+					"name": "Create Showtime",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.id) {",
+									"    pm.collectionVariables.set(\"showtime_id\", jsonData.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"movie_id\": \"44444444-4444-4444-4444-444444444444\",\n    \"studio_id\": \"33333333-3333-3333-3333-333333333333\",\n    \"start_time\": \"2026-07-06T14:00:00Z\",\n    \"end_time\": \"2026-07-06T16:30:00Z\",\n    \"base_price\": 50000,\n    \"status\": \"active\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/showtimes/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "showtimes", ""]
+						}
+					}
+				},
+				{
+					"name": "Get All Showtimes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/showtimes/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "showtimes", ""]
+						}
+					}
+				},
+				{
+					"name": "Update Showtime",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"movie_id\": \"44444444-4444-4444-4444-444444444444\",\n    \"studio_id\": \"33333333-3333-3333-3333-333333333333\",\n    \"start_time\": \"2026-07-06T14:00:00Z\",\n    \"end_time\": \"2026-07-06T17:00:00Z\",\n    \"base_price\": 75000,\n    \"status\": \"active\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/showtimes/{{showtime_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "showtimes", "{{showtime_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Delete Showtime",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/showtimes/{{showtime_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "showtimes", "{{showtime_id}}"]
+						}
+					}
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{jwt_token}}",
+						"type": "string"
+					}
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8081",
+			"type": "string"
+		},
+		{
+			"key": "jwt_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "showtime_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

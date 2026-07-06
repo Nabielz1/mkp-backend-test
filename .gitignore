@@ -1,0 +1,40 @@
+# File Environment Variables (Sangat Penting!)
+.env
+
+# Hasil Kompilasi Binaries Golang
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/app
+main
+
+# File Test dan Profiling Golang
+*.test
+*.prof
+*.out
+coverage.txt
+coverage.out
+
+# Dependensi (Opsional, karena Go Modules biasanya tidak meng-commit vendor kecuali disetting khusus)
+/vendor/
+
+# Konfigurasi Editor / IDE (VS Code, GoLand, dll)
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# File System OS (Windows / Mac)
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
